@@ -1,0 +1,4 @@
+.env
+mkcert*
+certbot
+AGENTS.md
