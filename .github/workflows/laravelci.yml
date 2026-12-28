@@ -22,7 +22,7 @@ jobs:
 
     steps:
       - name: checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: setup php
         uses: shivammathur/setup-php@v2
@@ -33,7 +33,7 @@ jobs:
           tools: composer:v2
 
       - name: Install dependencies
-        uses: php-actions/composer@v4
+        uses: php-actions/composer@v6
         with:
           command: composer install
 
@@ -50,7 +50,7 @@ jobs:
         run: composer test
 
       - name: setup node
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: ${{matrix.node}}
 
@@ -58,7 +58,7 @@ jobs:
         run: npm run build
 
       - name: Upload artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: laravel-release
           path: release
